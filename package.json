@@ -1,0 +1,9 @@
+{
+  "name": "guci-zhishan-web",
+  "description": "古瓷智缮 · 瓷器3D复原系统",
+  "private": false,
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000"
+  }
+}

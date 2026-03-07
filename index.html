@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>古瓷智缮· 瓷器3D复原系统</title>
+  <link rel="icon" type="image/png" href="./assets/images/logo.png" />
+  
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Font Awesome 图标 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+  
+  <!-- fullPage.js 用于平滑滚动切换 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.css" />
+</head>
+
+<body class="theme-light">
+  <!-- ========================================================================= -->
+  <!-- 1. 背景装饰元素 (全局) -->
+  <!-- ========================================================================= -->
+  <div class="background-decorations">
+    <div class="decoration-1"><i class="fas fa-vase"></i><div class="decoration-glow"></div></div>
+    <div class="decoration-2"><i class="fas fa-mountain"></i><div class="decoration-glow"></div></div>
+    <div class="decoration-3"><i class="fas fa-water"></i><div class="decoration-glow"></div></div>
+    <div class="decoration-4"><i class="fas fa-feather"></i><div class="decoration-glow"></div></div>
+    <div class="pattern pattern-1"></div>
+    <div class="pattern pattern-2"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. 开屏界面 (LANDING PAGE) -->
+  <!-- ========================================================================= -->
+  <div id="landing-page" class="landing-page">
+    
+    <!-- 2.1 开屏导航栏 (未登录状态) -->
+    <header class="header landing-header">
+      <div class="header-left">
+        <!-- Logo区域 -->
+        <div class="logo landing-logo">
+          <div class="logo-icon">
+            <img src="./assets/images/logo.png" alt="古瓷智缮" style="width:100%; height:100%; object-fit:contain;">
+            <div class="logo-glow"></div>
+          </div>
+          <div class="logo-text">
+            <h1 class="site-title">古瓷智缮</h1>
+            <p class="site-subtitle">让千年瓷片在数字世界重生</p>
+          </div>
+        </div>
+        
+        <!-- 导航菜单 -->
+        <nav class="main-nav">
+          <a href="javascript:void(0)" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>首页</span></a>
+          <a href="javascript:void(0)" class="nav-item" data-page="projects"><i class="fas fa-project-diagram"></i><span>工程</span></a>
+          <a href="javascript:void(0)" class="nav-item" data-page="models"><i class="fas fa-cube"></i><span>模型库</span></a>
+          <a href="javascript:void(0)" class="nav-item" data-page="community"><i class="fas fa-users"></i><span>社区</span></a>
+          <a href="javascript:void(0)" class="nav-item" data-page="learn"><i class="fas fa-graduation-cap"></i><span>学习</span></a>
+        </nav>
+      </div>
+      
+      <!-- 右侧控制区 -->
+      <div class="header-right">
+        <button id="landing-notifications" class="control-button notification-button" title="通知" disabled>
+          <i class="fas fa-bell"></i><span class="notification-badge"></span>
+        </button>
+        <button id="landing-settings" class="control-button" title="设置" disabled><i class="fas fa-gear"></i></button>
+        <button id="landing-help" class="control-button" title="帮助" disabled><i class="fas fa-circle-question"></i></button>
+        
+        <!-- 用户菜单 - 点击触发登录 -->
+        <div class="user-menu" id="landing-user-menu">
+          <div class="user-avatar" id="landing-user-avatar">
+            <img src="" alt="用户头像" id="landing-user-avatar-img" style="display: none;">
+            <div class="user-status"></div>
+          </div>
+          <div class="user-info">
+            <span class="user-name">游客</span>
+            <span class="user-title">点击登录</span>
+          </div>
+          <button class="user-dropdown" id="landing-user-dropdown">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2.2 fullPage 容器 (开屏5屏内容) -->
+    <div id="landing-fullpage">
+      
+      <!-- 第1屏：品牌展示 + 3D瓷器模型 -->
+      <div class="section landing-section" data-anchor="brand">
+        <div class="landing-container">
+          <!-- 左侧3D模型 -->
+          <div class="landing-left">
+            <div class="landing-3d-container" id="landing-3d-container">
+              <canvas id="landing-three-canvas"></canvas>
+              <div class="landing-3d-overlay"></div>
+            </div>
+          </div>
+          <!-- 右侧文字 -->
+          <div class="landing-right">
+            <h1 class="landing-title">古瓷智缮</h1>
+            <p class="landing-subtitle">让千年瓷片在数字世界重生</p>
+            <p class="landing-description">
+              基于SfM/MVS与多模态深度学习的陶瓷碎片智能拼接还原平台<br>
+              为考古工作者与文物爱好者提供一站式三维复原解决方案
+            </p>
+            <div class="landing-buttons">
+              <button class="landing-btn login-btn" id="landing-to-login">登录</button>
+              <button class="landing-btn register-btn" id="landing-to-register">注册</button>
+              <button class="landing-btn guest-btn" id="landing-to-guest">访客体验</button>
+            </div>
+            <div class="landing-stats">
+              <div class="stat-item"><span class="stat-value">68+</span><span class="stat-label">知识点</span></div>
+              <div class="stat-item"><span class="stat-value">128+</span><span class="stat-label">模型库</span></div>
+              <div class="stat-item"><span class="stat-value">5</span><span class="stat-label">深度层级</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第2屏：功能与技术介绍 (三张卡片) -->
+      <div class="section landing-section" data-anchor="features">
+        <div class="features-container">
+          <h2 class="section-title animate-title">三维重建 · 智能匹配</h2>
+          <div class="features-grid">
+            <!-- 卡片1 - 视频建模 -->
+            <div class="feature-card animate-card" data-delay="0.1">
+              <div class="feature-icon"><i class="fas fa-video"></i></div>
+              <h3>视频建模</h3>
+              <p>普通手机拍摄即可生成高精度3D模型，替代专业扫描设备</p>
+              <div class="feature-demo"><img src="./assets/images/shipinjianmo.webp" alt="视频建模演示"></div>
+            </div>
+            <!-- 卡片2 - AI自动拼接 -->
+            <div class="feature-card animate-card" data-delay="0.2">
+              <div class="feature-icon"><i class="fas fa-puzzle-piece"></i></div>
+              <h3>AI自动拼接</h3>
+              <p>多模态特征深度学习，自动匹配碎片归属与拼接位置</p>
+              <div class="feature-demo"><img src="./assets/images/AIxiufu.jpg" alt="AI拼接演示"></div>
+            </div>
+            <!-- 卡片3 - 缺失补全 -->
+            <div class="feature-card animate-card" data-delay="0.3">
+              <div class="feature-icon"><i class="fas fa-cube"></i></div>
+              <h3>缺失补全</h3>
+              <p>基于器型先验的智能补全，还原文物完整形态</p>
+              <div class="feature-demo"><img src="./assets/images/buquanqueshi.jpg" alt="缺失补全演示"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第3屏：3D轮盘式轮播图 -->
+      <div class="section landing-section" data-anchor="carousel-showcase">
+        <div class="carousel-container">
+          <div class="carousel-wrapper" id="carousel-wrapper">
+            <!-- 左侧图片 -->
+            <div class="carousel-item carousel-left" id="carousel-left">
+              <div class="carousel-image-wrapper">
+                <img src="./assets/images/kaogu.jpg" alt="考古发现" class="carousel-image">
+                <div class="carousel-overlay"></div>
+              </div>
+            </div>
+            <!-- 中间图片 -->
+            <div class="carousel-item carousel-center" id="carousel-center">
+              <div class="carousel-image-wrapper">
+                <img src="./assets/images/sunhuai.jpg" alt="孙淮" class="carousel-image">
+                <div class="carousel-overlay"></div>
+              </div>
+            </div>
+            <!-- 右侧图片 -->
+            <div class="carousel-item carousel-right" id="carousel-right">
+              <div class="carousel-image-wrapper">
+                <img src="./assets/images/xiufu.jfif" alt="修复工艺" class="carousel-image">
+                <div class="carousel-overlay"></div>
+              </div>
+            </div>
+          </div>
+          <!-- 固定文字描述 -->
+          <div class="carousel-description">
+            古瓷智缮 · 让千年瓷片在数字世界重生 —— 适用于考古发掘、文物修复、高校教学、博物馆数字化展示等多重场景
+          </div>
+        </div>
+      </div>
+
+      <!-- 第4屏：使用方法六宫格 - V型布局 -->
+      <div class="section landing-section" data-anchor="usage-guide">
+        <div class="usage-v-container">
+          <h2 class="usage-v-title animate-v-title">四步复原 · 简单直观</h2>
+          <!-- 三列布局 (左中右，形成V型) -->
+          <div class="usage-v-columns">
+            <!-- 左侧列 (偏上) -->
+            <div class="usage-v-column column-left">
+              <div class="usage-v-card card-top animate-v-card" data-position="left-top" data-direction="top">
+                <div class="usage-v-icon"><i class="fas fa-video"></i></div>
+                <h3>01 拍摄视频</h3>
+                <p>使用手机环绕拍摄瓷器碎片，确保光线均匀、多角度覆盖</p>
+              </div>
+              <div class="usage-v-card card-bottom animate-v-card" data-position="left-bottom" data-direction="bottom">
+                <div class="usage-v-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>02 上传素材</h3>
+                <p>将视频导入系统，自动抽帧预处理，一键开始三维重建</p>
+              </div>
+            </div>
+            <!-- 中间列 (偏下) -->
+            <div class="usage-v-column column-center">
+              <div class="usage-v-card card-top animate-v-card" data-position="center-top" data-direction="top">
+                <div class="usage-v-icon"><i class="fas fa-puzzle-piece"></i></div>
+                <h3>03 AI智能匹配</h3>
+                <p>多模态深度学习自动识别碎片归属，提示最佳拼接方案</p>
+              </div>
+              <div class="usage-v-card card-bottom animate-v-card" data-position="center-bottom" data-direction="bottom">
+                <div class="usage-v-icon"><i class="fas fa-cubes"></i></div>
+                <h3>04 缺失补全</h3>
+                <p>基于器型先验智能补全缺失部分，生成完整数字模型</p>
+              </div>
+            </div>
+            <!-- 右侧列 (偏上) -->
+            <div class="usage-v-column column-right">
+              <div class="usage-v-card card-top animate-v-card" data-position="right-top" data-direction="top">
+                <div class="usage-v-icon"><i class="fas fa-download"></i></div>
+                <h3>05 导出模型</h3>
+                <p>支持OBJ/STL/GLB多种格式，用于3D打印或数字存档</p>
+              </div>
+              <div class="usage-v-card card-bottom animate-v-card" data-position="right-bottom" data-direction="bottom">
+                <div class="usage-v-icon"><i class="fas fa-share-alt"></i></div>
+                <h3>06 分享成果</h3>
+                <p>一键分享至社区，与同行交流复原经验，获取反馈</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第5屏：前景与价值 + 页脚 -->
+      <div class="section landing-section fp-auto-height" data-anchor="footer">
+        <div class="footer-content">
+          <!-- 合作机构 -->
+          <div class="partner-logos">
+            <h3>合作机构</h3>
+            <div class="logo-scroll">
+              <span>四川大学计算机学院</span>
+              <span>四川大学历史文化学院</span>
+              <span>国家双创示范基地</span>
+              <span>考古文博学院</span>
+              <span>文物数字化保护中心</span>
+            </div>
+          </div>
+          <!-- 页脚信息 -->
+          <div class="footer-info">
+            <div class="footer-column">
+              <h4>关于我们</h4>
+              <p>古瓷智缮团队由计算机科学与技术、考古文博等多学科成员组成，致力于文化遗产数字化保护。</p>
+            </div>
+            <div class="footer-column">
+              <h4>联系方式</h4>
+              <p><i class="fas fa-envelope"></i> ceramic@scu.edu.cn</p>
+              <p><i class="fas fa-phone"></i> 028-85412345</p>
+            </div>
+            <div class="footer-column">
+              <h4>关注我们</h4>
+              <div class="social-icons">
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+          </div>
+          <!-- 版权 -->
+          <div class="footer-bottom">
+            <p>© 2026 古瓷智缮 · 瓷器3D复原系统 · 四川大学大学生创新训练计划项目</p>
+            <p>基于SfM/MVS与多模态特征深度学习的陶瓷碎片智能拼接还原平台</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 滚动提示 -->
+    <div class="scroll-hint">
+  <span>向下滑动</span>
+  <i class="fas fa-chevron-down"></i>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. 登录/注册页面 (独立) -->
+  <!-- ========================================================================= -->
+  <div id="auth-page" class="auth-page">
+    <div class="auth-split-layout">
+      <!-- 左：表单区域 -->
+      <div class="auth-form-container">
+        <div class="auth-card">
+          <div class="auth-logo-header">
+            <i class="fas fa-vase"></i>
+            <h1>瓷器3D复原系统</h1>
+            <p>传承千年陶瓷文明</p>
+          </div>
+          
+          <!-- 选项卡 -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">登录</button>
+            <button class="auth-tab" data-tab="register">注册</button>
+          </div>
+          
+          <!-- 登录表单 -->
+          <form id="login-form" class="auth-form">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> 用户名</label>
+              <input type="text" id="login-username" placeholder="请输入用户名" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> 密码</label>
+              <input type="password" id="login-password" placeholder="请输入密码" required>
+              <button type="button" class="show-password" data-target="login-password" title="显示密码">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <div class="form-options">
+              <label class="remember-me"><input type="checkbox" id="remember-me"> 记住我</label>
+              <a href="#" class="forgot-password">忘记密码？</a>
+            </div>
+            <button type="submit" class="auth-button login-button">
+              <i class="fas fa-sign-in-alt"></i> 登录
+            </button>
+            <div class="auth-divider"><span>或</span></div>
+            <button type="button" class="auth-button guest-button">
+              <i class="fas fa-user-clock"></i> 访客体验
+            </button>
+          </form>
+
+          <!-- 注册表单 -->
+          <form id="register-form" class="auth-form hidden">
+            <div class="form-group">
+              <label><i class="fas fa-user-plus"></i> 用户名</label>
+              <input type="text" id="register-username" placeholder="请输入用户名" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> 邮箱</label>
+              <input type="email" id="register-email" placeholder="请输入邮箱" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> 密码</label>
+              <input type="password" id="register-password" placeholder="请输入密码" required>
+              <button type="button" class="show-password" data-target="register-password" title="显示密码">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> 确认密码</label>
+              <input type="password" id="register-confirm" placeholder="请再次输入密码" required>
+              <button type="button" class="show-password" data-target="register-confirm" title="显示密码">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <button type="submit" class="auth-button register-button">
+              <i class="fas fa-user-plus"></i> 注册
+            </button>
+          </form>
+          
+          <div class="auth-footer-note"><p>瓷器复原，传承千年文明</p></div>
+        </div>
+      </div>
+      
+      <!-- 右：3D茶壶展示区域 -->
+      <div class="auth-3d-container"><canvas id="auth-three-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. 主界面导航栏 (登录后) -->
+  <!-- ========================================================================= -->
+  <header class="header main-header hidden">
+    <div class="header-left">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="./assets/images/logo.png" alt="古瓷智缮" style="width:100%; height:100%; object-fit:contain;">
+          <div class="logo-glow"></div>
+        </div>
+        <div class="logo-text">
+          <h1 class="site-title">古瓷智缮</h1>
+          <p class="site-subtitle">让千年瓷片在数字世界重生</p>
+        </div>
+      </div>
+      
+      <!-- 导航菜单 -->
+      <nav class="main-nav">
+        <a href="#/home" class="nav-item active" data-page="home"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="/projects" class="nav-item" data-page="projects"><i class="fas fa-project-diagram"></i><span>工程</span></a>
+        <a href="/models" class="nav-item" data-page="models"><i class="fas fa-cube"></i><span>模型库</span></a>
+        <a href="/community" class="nav-item" data-page="community"><i class="fas fa-users"></i><span>社区</span></a>
+        <a href="/learn" class="nav-item" data-page="learn"><i class="fas fa-graduation-cap"></i><span>学习</span></a>
+      </nav>
+    </div>
+    
+    <!-- 右侧控制区 -->
+    <div class="header-right">
+      <button id="notifications-button" class="control-button notification-button" title="通知">
+        <i class="fas fa-bell"></i><span class="notification-badge"></span>
+      </button>
+      <button id="settings-button" class="control-button" title="设置"><i class="fas fa-gear"></i></button>
+      <button id="help-button" class="control-button" title="帮助"><i class="fas fa-circle-question"></i></button>
+      
+      <!-- 用户菜单容器 -->
+      <div class="user-menu" id="user-menu">
+        <div id="user-avatar" class="user-avatar">
+          <img src="" alt="用户头像" id="user-avatar-img">
+          <div class="user-status"></div>
+        </div>
+        <div class="user-info">
+          <span id="user-name" class="user-name">游客</span>
+          <span id="user-title" class="user-title">点击登录</span>
+        </div>
+        <button class="user-dropdown" id="user-dropdown-btn">
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <!-- 下拉菜单 -->
+        <div id="user-dropdown-menu" class="user-dropdown-menu hidden">
+          <div class="dropdown-header">
+            <div class="dropdown-user-info">
+              <div id="dropdown-avatar" class="dropdown-avatar"><img src="" alt="用户头像"></div>
+              <div class="dropdown-user-details">
+                <span id="dropdown-username" class="dropdown-username">游客</span>
+                <span id="dropdown-signature" class="dropdown-signature">请登录后使用完整功能</span>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" data-action="profile"><i class="fas fa-user-circle"></i><span>个人资料</span></a>
+          <a href="#" class="dropdown-item" data-action="projects"><i class="fas fa-folder"></i><span>我的工程</span></a>
+          <a href="#" class="dropdown-item" data-action="models"><i class="fas fa-cube"></i><span>我的模型</span></a>
+          <a href="#" class="dropdown-item" data-action="favorites"><i class="fas fa-heart"></i><span>收藏</span></a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" data-action="settings"><i class="fas fa-cog"></i><span>账户设置</span></a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>退出登录</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 5. 系统面板 (设置/帮助/个人资料等) -->
+  <!-- ========================================================================= -->
+
+  <!-- 5.1 设置面板 -->
+  <div id="settings-panel" class="settings-panel hidden">
+    <div class="settings-header">
+      <h3><i class="fas fa-cog"></i> 系统设置</h3>
+      <button class="close-settings">&times;</button>
+    </div>
+    <div class="settings-tabs">
+      <button class="settings-tab active" data-tab="theme">主题</button>
+      <button class="settings-tab" data-tab="display">显示</button>
+      <button class="settings-tab" data-tab="advanced">高级</button>
+    </div>
+    <div class="settings-content">
+      <!-- 主题设置 -->
+      <div class="settings-section active" id="theme-settings">
+        <h4><i class="fas fa-palette"></i> 主题设置</h4>
+        <div class="theme-options">
+          <div class="theme-option" data-theme="light">
+            <div class="theme-preview light"><div class="theme-demo-header"></div><div class="theme-demo-sidebar"></div><div class="theme-demo-content"></div></div>
+            <span>明亮</span>
+          </div>
+          <div class="theme-option" data-theme="dark">
+            <div class="theme-preview dark"><div class="theme-demo-header"></div><div class="theme-demo-sidebar"></div><div class="theme-demo-content"></div></div>
+            <span>暗色</span>
+          </div>
+          <div class="theme-option" data-theme="ceramic">
+            <div class="theme-preview ceramic"><div class="theme-demo-header"></div><div class="theme-demo-sidebar"></div><div class="theme-demo-content"></div></div>
+            <span>瓷器</span>
+          </div>
+          <div class="theme-option" data-theme="blue">
+            <div class="theme-preview blue"><div class="theme-demo-header"></div><div class="theme-demo-sidebar"></div><div class="theme-demo-content"></div></div>
+            <span>蓝色</span>
+          </div>
+        </div>
+        <div class="setting-item"><label for="primary-color">主色调</label><input type="color" id="primary-color" value="#3b82f6"></div>
+        <div class="setting-item"><label for="accent-color">强调色</label><input type="color" id="accent-color" value="#8b5cf6"></div>
+      </div>
+      
+      <!-- 显示设置 -->
+      <div class="settings-section" id="display-settings">
+        <h4><i class="fas fa-desktop"></i> 显示设置</h4>
+        <div class="setting-item">
+          <label for="font-family">字体选择</label>
+          <select id="font-family">
+            <option value="Inter">Inter (现代)</option>
+            <option value="Noto Serif SC">思源宋体 (传统)</option>
+            <option value="Ma Shan Zheng">马善政 (书法)</option>
+            <option value="Arial">Arial</option>
+            <option value="Microsoft YaHei">微软雅黑</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="font-size">字体大小</label>
+          <input type="range" id="font-size" min="12" max="20" value="14"><span id="font-size-value">14px</span>
+        </div>
+        <div class="setting-item">
+          <label for="animation-speed">动画速度</label>
+          <input type="range" id="animation-speed" min="1" max="10" value="5"><span id="animation-speed-value">正常</span>
+        </div>
+        <div class="setting-item"><label><input type="checkbox" id="smooth-scroll" checked>平滑滚动</label></div>
+        <div class="setting-item"><label><input type="checkbox" id="reduce-motion">减少动画</label></div>
+      </div>
+      
+      <!-- 通知设置 (原本在display后，移到前面) -->
+      <div class="settings-section" id="notification-settings">
+        <h4><i class="fas fa-bell"></i> 通知设置</h4>
+        <div class="setting-item"><label><input type="checkbox" id="notify-model" checked>模型处理完成通知</label></div>
+        <div class="setting-item"><label><input type="checkbox" id="notify-project" checked>工程更新通知</label></div>
+        <div class="setting-item"><label><input type="checkbox" id="notify-system">系统消息通知</label></div>
+        <div class="setting-item"><label><input type="checkbox" id="notify-sound" checked>通知提示音</label></div>
+      </div>
+      
+      <!-- 高级设置 -->
+      <div class="settings-section" id="advanced-settings">
+        <h4><i class="fas fa-sliders-h"></i> 高级设置</h4>
+        <div class="setting-item">
+          <label for="render-quality">渲染质量</label>
+          <select id="render-quality">
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+            <option value="ultra">极致</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="auto-save">自动保存间隔</label>
+          <select id="auto-save">
+            <option value="1">1分钟</option>
+            <option value="5" selected>5分钟</option>
+            <option value="10">10分钟</option>
+            <option value="30">30分钟</option>
+          </select>
+        </div>
+        <div class="setting-item"><label><input type="checkbox" id="hardware-accel" checked>启用硬件加速</label></div>
+        <div class="setting-item"><label><input type="checkbox" id="experimental-features">实验性功能</label></div>
+        <div class="setting-item"><button class="reset-settings"><i class="fas fa-redo"></i> 恢复默认设置</button></div>
+      </div>
+    </div>
+    <div class="settings-footer">
+      <button class="save-settings"><i class="fas fa-save"></i> 保存设置</button>
+      <button class="cancel-settings">取消</button>
+    </div>
+  </div>
+
+  <!-- 5.2 帮助面板 -->
+  <div id="help-panel" class="help-panel hidden">
+    <div class="help-header">
+      <h3><i class="fas fa-question-circle"></i> 帮助中心</h3>
+      <button class="close-help">&times;</button>
+    </div>
+    <div class="help-tabs">
+      <button class="help-tab active" data-help="quick">快速开始</button>
+      <button class="help-tab" data-help="video">视频教程</button>
+      <button class="help-tab" data-help="faq">常见问题</button>
+      <button class="help-tab" data-help="contact">联系我们</button>
+    </div>
+    <div class="help-content">
+      <!-- 快速开始 -->
+      <div class="help-section active" id="quick-start">
+        <h4>快速入门指南</h4>
+        <div class="help-step"><div class="step-number">1</div><div class="step-content"><h5>创建工程</h5><p>点击"新建工程"按钮，为你的瓷器修复项目命名。</p></div></div>
+        <div class="help-step"><div class="step-number">2</div><div class="step-content"><h5>上传视频或模型</h5><p>通过导入功能上传瓷器碎片的视频或已有的3D模型文件。</p></div></div>
+        <div class="help-step"><div class="step-number">3</div><div class="step-content"><h5>自动复原</h5><p>使用AI自动复原功能，系统将智能拼接瓷器碎片。</p></div></div>
+        <div class="help-step"><div class="step-number">4</div><div class="step-content"><h5>导出结果</h5><p>下载复原后的完整3D模型，支持多种格式。</p></div></div>
+      </div>
+      
+      <!-- 视频教程 -->
+      <div class="help-section" id="video-tutorial">
+        <h4>视频教程</h4>
+        <div class="video-list">
+          <div class="video-item">
+            <div class="video-thumbnail"><i class="fas fa-play-circle"></i><img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=300&h=180&fit=crop" alt="教程封面"></div>
+            <div class="video-info"><h5>基础操作教程</h5><p>学习系统的基本功能和操作流程</p><span class="video-duration">5:30</span></div>
+          </div>
+          <div class="video-item">
+            <div class="video-thumbnail"><i class="fas fa-play-circle"></i><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=180&fit=crop" alt="教程封面"></div>
+            <div class="video-info"><h5>高级复原技巧</h5><p>掌握复杂瓷器的复原技巧</p><span class="video-duration">12:15</span></div>
+          </div>
+          <div class="video-item">
+            <div class="video-thumbnail"><i class="fas fa-play-circle"></i><img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?w=300&h=180&fit=crop" alt="教程封面"></div>
+            <div class="video-info"><h5>3D模型处理</h5><p>学习3D模型的编辑和优化</p><span class="video-duration">8:45</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 常见问题 -->
+      <div class="help-section" id="faq">
+        <h4>常见问题</h4>
+        <div class="faq-list">
+          <div class="faq-item"><div class="faq-question"><span>支持哪些文件格式？</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>视频支持：MP4、AVI、MOV；3D模型支持：OBJ、STL、GLB、GLTF</p></div></div>
+          <div class="faq-item"><div class="faq-question"><span>如何提高复原精度？</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>确保拍摄视频时光线充足，多角度拍摄，碎片边缘清晰可见</p></div></div>
+          <div class="faq-item"><div class="faq-question"><span>系统要求是什么？</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>推荐配置：Chrome/Firefox浏览器，8GB内存，独立显卡</p></div></div>
+        </div>
+      </div>
+      
+      <!-- 联系我们 -->
+      <div class="help-section" id="contact-us">
+        <h4>联系我们</h4>
+        <div class="contact-info">
+          <div class="contact-item"><i class="fas fa-envelope"></i><div><h5>邮箱</h5><p>support@ceramic3d.com</p></div></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><div><h5>电话</h5><p>400-123-4567</p></div></div>
+          <div class="contact-item"><i class="fas fa-comments"></i><div><h5>在线客服</h5><p>工作日 9:00-18:00</p></div></div>
+          <div class="contact-item"><i class="fab fa-weixin"></i><div><h5>微信公众号</h5><p>扫描二维码关注</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.3 个人资料编辑模态框 -->
+  <div id="profile-modal" class="profile-modal hidden">
+    <div class="profile-container">
+      <div class="profile-header">
+        <h3><i class="fas fa-user-edit"></i> 编辑个人资料</h3>
+        <button class="close-profile">&times;</button>
+      </div>
+      <div class="profile-content">
+        <!-- 头像区域 -->
+        <div class="avatar-section">
+          <div class="avatar-preview">
+            <img id="profile-avatar-preview" src="" alt="头像预览">
+            <div class="avatar-overlay"><i class="fas fa-camera"></i><span>更换头像</span></div>
+          </div>
+          <input type="file" id="avatar-upload" accept="image/*" hidden>
+          <button class="avatar-upload-button"><i class="fas fa-upload"></i> 上传头像</button>
+          <div class="avatar-presets">
+            <div class="preset-title">预设头像</div>
+            <div class="preset-list">
+              <div class="preset-avatar" data-avatar="1"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ceramic1" alt="头像1"></div>
+              <div class="preset-avatar" data-avatar="2"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ceramic2" alt="头像2"></div>
+              <div class="preset-avatar" data-avatar="3"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ceramic3" alt="头像3"></div>
+              <div class="preset-avatar" data-avatar="4"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ceramic4" alt="头像4"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 表单区域 -->
+        <div class="profile-form">
+          <div class="form-group"><label for="profile-username"><i class="fas fa-user"></i> 用户名</label><input type="text" id="profile-username" placeholder="请输入用户名"></div>
+          <div class="form-group"><label for="profile-email"><i class="fas fa-envelope"></i> 邮箱</label><input type="email" id="profile-email" placeholder="请输入邮箱"></div>
+          <div class="form-group"><label for="profile-signature"><i class="fas fa-quote-left"></i> 个性签名</label><textarea id="profile-signature" placeholder="请输入个性签名..." rows="3"></textarea></div>
+          <div class="form-group"><label for="profile-location"><i class="fas fa-map-marker-alt"></i> 所在地</label><input type="text" id="profile-location" placeholder="请输入所在地"></div>
+          <div class="form-group"><label for="profile-website"><i class="fas fa-globe"></i> 个人网站</label><input type="url" id="profile-website" placeholder="https://example.com"></div>
+          <div class="form-group"><label for="profile-bio"><i class="fas fa-file-alt"></i> 个人简介</label><textarea id="profile-bio" placeholder="介绍一下自己..." rows="4"></textarea></div>
+        </div>
+      </div>
+      <div class="profile-footer">
+        <button class="save-profile"><i class="fas fa-save"></i> 保存更改</button>
+        <button class="cancel-profile">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 6. 主内容区域 (核心页面) -->
+  <!-- ========================================================================= -->
+  <main class="main-content">
+    <div class="page-container">
+      
+      <!-- 6.1 首页 (Home) - 包含视频管理、工程管理、3D建模 -->
+      <div id="home-page" class="page-content active">
+        <div class="app-container">
+          <div class="operation-panel">
+            
+            <!-- 左侧部分 -->
+            <div class="left-section">
+              
+              <!-- 视频上传块 -->
+              <div class="video-upload-panel">
+                <div class="panel-header ceramic-border">
+                  <div class="panel-title"><i class="fas fa-video"></i><h3>视频管理</h3></div>
+                </div>
+                <div class="video-toolbar">
+                  <div class="video-search-form">
+                    <div class="search-row">
+                      <div class="search-container full-width">
+                        <input type="text" id="search-input" class="search-input" placeholder="搜索视频..." />
+                        <button type="submit" class="search-button"><i class="fas fa-search"></i></button>
+                      </div>
+                    </div>
+                    <div class="button-row">
+                      <button type="button" id="import-video-button" class="import-button"><i class="fas fa-upload"></i> 导入视频</button>
+                      <button type="button" id="filter-videos-button" class="filter-button"><i class="fas fa-filter"></i> 筛选</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="video-preview-area">
+                  <div id="empty-video-state" class="empty-video-state">
+                    <div class="add-icon-container"><i class="fas fa-plus"></i><div class="add-icon-glow"></div></div>
+                    <p>点击添加视频</p>
+                    <p class="empty-hint">支持MP4、AVI、MOV格式</p>
+                  </div>
+                  <div id="video-list" class="video-list hidden"></div>
+                </div>
+              </div>
+              
+              <!-- 工程控制块 -->
+              <div class="project-panel">
+                <div class="panel-header ceramic-border">
+                  <div class="panel-title"><i class="fas fa-folder-open"></i><h3>工程管理</h3></div>
+                </div>
+                <div class="project-toolbar">
+                  <div class="toolbar-grid">
+                    <button id="create-project-button" class="create-project-button"><i class="fas fa-folder-plus"></i><span>新建工程</span></button>
+                    <button id="open-project-button" class="action-button"><i class="fas fa-folder-open"></i><span>打开工程</span></button>
+                    <button id="save-project-button" class="action-button"><i class="fas fa-floppy-disk"></i><span>保存工程</span></button>
+                  </div>
+                </div>
+                <div class="function-buttons">
+                  <div class="button-group">
+                    <button id="upload-model-button" class="action-button"><i class="fas fa-cloud-arrow-up"></i><span>上传模型</span></button>
+                    <button id="auto-reconstruct-button" class="reconstruct-button"><span>自动复原</span></button>
+                    <button id="download-model-button" class="action-button"><i class="fas fa-download"></i><span>下载模型</span></button>
+                  </div>
+                </div>
+                <div class="project-list">
+                  <div class="section-title"><i class="fas fa-list"></i><span>最近工程</span></div>
+                  <div id="projects-container" class="projects-container"></div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 右侧部分：3D建模 -->
+            <div class="right-section">
+              <div class="three-d-panel">
+                <div class="panel-header ceramic-border">
+                  <div class="panel-title"><i class="fas fa-cube"></i><h3>3D建模</h3></div>
+                  <div class="panel-actions">
+                    <button id="fullscreen-button" class="panel-action-button" title="大屏模式"><i class="fas fa-expand"></i></button>
+                    <button id="screenshot-button" class="panel-action-button" title="截图"><i class="fas fa-camera"></i></button>
+                  </div>
+                </div>
+                <div class="three-d-controls-bar">
+                  <div class="controls-group">
+                    <button id="zoom-in-button" class="control-icon-button" title="放大"><i class="fas fa-search-plus"></i></button>
+                    <button id="zoom-out-button" class="control-icon-button" title="缩小"><i class="fas fa-search-minus"></i></button>
+                    <button id="reset-view-button" class="control-icon-button" title="重置视图"><i class="fas fa-crosshairs"></i></button>
+                    <button id="wireframe-button" class="control-icon-button" title="线框模式"><i class="fas fa-th"></i></button>
+                    <button id="lighting-button" class="control-icon-button" title="光照设置"><i class="fas fa-lightbulb"></i></button>
+                    <button id="grid-button" class="control-icon-button" title="切换网格"><i class="fas fa-border-all"></i></button>
+                    <button id="axes-button" class="control-icon-button" title="切换坐标轴"><i class="fas fa-arrows-alt"></i></button>
+                  </div>
+                  <div class="view-options">
+                    <select id="view-preset" class="view-select">
+                      <option value="perspective">透视视图</option>
+                      <option value="top">顶视图</option>
+                      <option value="front">前视图</option>
+                      <option value="side">侧视图</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="three-d-container">
+                  <!-- 空状态 -->
+                  <div id="empty-model-state" class="empty-model-state">
+                    <div class="model-icon-container" id="fragments-canvas-container"><i class="fas fa-cube fa-2xl"></i><div class="model-icon-glow"></div></div>
+                    <h3>暂无3D模型</h3>
+                    <p class="model-hint-text">上传.obj、.stl或.glb格式的3D模型文件即可在此处显示</p>
+                    <button id="uploadModelBtn" class="upload-prompt-button"><i class="fas fa-cloud-arrow-up"></i> 点击上传建模</button>
+                  </div>
+                  <!-- 3D画布 -->
+                  <canvas id="three-canvas"></canvas>
+                  <!-- 模型信息面板 -->
+                  <div class="model-info-panel hidden" id="model-info-panel">
+                    <div class="model-info-header"><span id="model-info-name">模型信息</span><button class="close-info-button">&times;</button></div>
+                    <div class="model-info-content">
+                      <div class="model-info-item"><span class="info-label">格式：</span><span id="model-info-format">GLB</span></div>
+                      <div class="model-info-item"><span class="info-label">尺寸：</span><span id="model-info-size">1.2m × 0.8m × 0.6m</span></div>
+                      <div class="model-info-item"><span class="info-label">顶点数：</span><span id="model-info-vertices">2,548</span></div>
+                      <div class="model-info-item"><span class="info-label">面数：</span><span id="model-info-faces">5,096</span></div>
+                      <div class="model-info-item"><span class="info-label">材质：</span><span id="model-info-material">陶瓷</span></div>
+                    </div>
+                  </div>
+                  <!-- 加载中 -->
+                  <div class="model-loading-overlay hidden" id="model-loading">
+                    <div class="loading-spinner"><div class="spinner"></div><p>正在加载模型...</p></div>
+                  </div>
+                </div>
+                <div class="model-stats-bar">
+                  <div class="stat-item"><i class="fas fa-cube"></i><span id="model-count">0</span><span>个模型</span></div>
+                  <div class="stat-item"><i class="fas fa-memory"></i><span id="memory-usage">0</span><span>MB</span></div>
+                  <div class="stat-item"><i class="fas fa-tachometer-alt"></i><span id="fps-counter">60</span><span>FPS</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 6.2 工程页面 (Projects) -->
+      <div id="projects-page" class="page-content">
+        <div class="projects-full-layout">
+          <!-- 左侧边栏 - 分类/日历/筛选 -->
+          <div class="projects-sidebar">
+            <div class="sidebar-section">
+              <h3><i class="fas fa-filter"></i> 工程分类</h3>
+              <div class="project-categories">
+                <button class="category-btn active" data-category="all"><i class="fas fa-layer-group"></i> 全部工程</button>
+                <button class="category-btn" data-category="favorite"><i class="fas fa-star"></i> 已收藏<span class="category-count" id="favorite-count">0</span></button>
+                <button class="category-btn" data-category="saved"><i class="fas fa-floppy-disk"></i> 已保存<span class="category-count" id="saved-count">0</span></button>
+                <button class="category-btn" data-category="deleted"><i class="fas fa-trash"></i> 已删除<span class="category-count" id="deleted-count">0</span></button>
+              </div>
+            </div>
+            <div class="sidebar-section">
+              <h3><i class="fas fa-calendar-alt"></i> 日历筛选</h3>
+              <div class="calendar-filter">
+                <div class="calendar-header">
+                  <button class="calendar-prev"><i class="fas fa-chevron-left"></i></button>
+                  <span class="calendar-month-year" id="calendar-month-year">2024年1月</span>
+                  <button class="calendar-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                <div class="calendar-days" id="calendar-days"></div>
+                <div class="calendar-actions"><button id="clear-date-filter" class="clear-date-btn">清除筛选</button></div>
+              </div>
+            </div>
+            <div class="sidebar-section">
+              <h3><i class="fas fa-tags"></i> 快速筛选</h3>
+              <div class="quick-filters">
+                <label class="quick-filter-item"><input type="radio" name="date-filter" value="today"> 今天</label>
+                <label class="quick-filter-item"><input type="radio" name="date-filter" value="week"> 本周</label>
+                <label class="quick-filter-item"><input type="radio" name="date-filter" value="month"> 本月</label>
+                <label class="quick-filter-item"><input type="radio" name="date-filter" value="older"> 超过30天</label>
+                <label class="quick-filter-item"><input type="radio" name="date-filter" value="all" checked> 全部</label>
+              </div>
+            </div>
+          </div>
+          <!-- 右侧主区域 - 工程卡片列表 -->
+          <div class="projects-main">
+            <div class="projects-header">
+              <h2><i class="fas fa-project-diagram"></i> 工程管理</h2>
+              <div class="projects-actions">
+                <div class="projects-search"><i class="fas fa-search"></i><input type="text" id="project-search-input" placeholder="搜索工程名称..."></div>
+                <button id="export-projects-btn" class="projects-action-btn"><i class="fas fa-download"></i> 导出工程</button>
+                <button id="import-projects-btn" class="projects-action-btn"><i class="fas fa-upload"></i> 导入工程</button>
+              </div>
+            </div>
+            <div class="projects-content">
+              <div id="projects-grouped-container" class="projects-grouped-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 6.3 模型库页面 (Models) -->
+      <div id="models-page" class="page-content">
+        <div class="models-full-layout">
+          <!-- 左侧边栏 - 分类 -->
+          <div class="models-sidebar">
+            <div class="sidebar-section">
+              <h3><i class="fas fa-th-large"></i> 分类</h3>
+              <div class="model-categories">
+                <div class="category-group">
+                  <div class="category-title">全部</div>
+                  <button class="model-category-btn active" data-category="all">全部模型 <span class="count">22</span></button>
+                </div>
+                <div class="category-group">
+                  <div class="category-title">按朝代</div>
+                  <button class="model-category-btn" data-category="tang">唐/五代</button>
+                  <button class="model-category-btn" data-category="song">宋代</button>
+                  <button class="model-category-btn" data-category="yuan">元代</button>
+                  <button class="model-category-btn" data-category="ming">明代</button>
+                  <button class="model-category-btn" data-category="qing">清代</button>
+                </div>
+                <div class="category-group">
+                  <div class="category-title">按窑口</div>
+                  <button class="model-category-btn" data-category="ru">汝窑</button>
+                  <button class="model-category-btn" data-category="guan">官窑</button>
+                  <button class="model-category-btn" data-category="ge">哥窑</button>
+                  <button class="model-category-btn" data-category="jun">钧窑</button>
+                  <button class="model-category-btn" data-category="ding">定窑</button>
+                  <button class="model-category-btn" data-category="longquan">龙泉窑</button>
+                  <button class="model-category-btn" data-category="jingdezhen">景德镇窑</button>
+                  <button class="model-category-btn" data-category="jian">建窑</button>
+                  <button class="model-category-btn" data-category="jizhou">吉州窑</button>
+                </div>
+                <div class="category-group">
+                  <div class="category-title">按器型</div>
+                  <button class="model-category-btn" data-category="vase">瓶（梅瓶/玉壶春）</button>
+                  <button class="model-category-btn" data-category="bowl">碗/盘/碟</button>
+                  <button class="model-category-btn" data-category="cup">杯/盏</button>
+                  <button class="model-category-btn" data-category="pot">壶</button>
+                  <button class="model-category-btn" data-category="jar">罐/坛</button>
+                  <button class="model-category-btn" data-category="censer">炉/熏</button>
+                  <button class="model-category-btn" data-category="figurine">人物/动物</button>
+                </div>
+                <div class="category-group">
+                  <div class="category-title">按釉彩</div>
+                  <button class="model-category-btn" data-category="celadon">青瓷</button>
+                  <button class="model-category-btn" data-category="white">白瓷</button>
+                  <button class="model-category-btn" data-category="qinghua">青花</button>
+                  <button class="model-category-btn" data-category="youlihong">釉里红</button>
+                  <button class="model-category-btn" data-category="doucai">斗彩</button>
+                  <button class="model-category-btn" data-category="wucai">五彩</button>
+                  <button class="model-category-btn" data-category="fencai">粉彩</button>
+                  <button class="model-category-btn" data-category="falangcai">珐琅彩</button>
+                  <button class="model-category-btn" data-category="monochrome">单色釉</button>
+                </div>
+                <div class="category-group">
+                  <div class="category-title">修复相关</div>
+                  <button class="model-category-btn" data-category="fragments">碎片模型</button>
+                  <button class="model-category-btn" data-category="process">复原过程</button>
+                  <button class="model-category-btn" data-category="completion">补全示例</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 右侧主区域 - 模型网格 -->
+          <div class="models-main">
+            <div class="models-header">
+              <div class="models-toolbar">
+                <div class="models-search"><i class="fas fa-search"></i><input type="text" id="model-search-input" placeholder="搜索模型..."></div>
+                <div class="models-filter-group">
+                  <select id="model-sort" class="model-sort-select"><option value="latest">最新</option><option value="popular">热门</option><option value="download">下载量</option><option value="rating">评分</option></select>
+                  <select id="model-format" class="model-format-select"><option value="all">全部格式</option><option value="glb">GLB</option><option value="obj">OBJ</option><option value="stl">STL</option><option value="fbx">FBX</option></select>
+                  <select id="model-type" class="model-type-select"><option value="all">全部类型</option><option value="free">免费下载</option><option value="premium">精品模型</option><option value="vip">VIP专属</option></select>
+                </div>
+              </div>
+              <!-- 热门标签 -->
+              <div class="models-hot-tags">
+                <span class="hot-tag-label">热门：</span>
+                <button class="hot-tag" data-tag="汝窑">汝窑</button>
+                <button class="hot-tag" data-tag="青花">青花</button>
+                <button class="hot-tag" data-tag="宋代">宋代</button>
+                <button class="hot-tag" data-tag="梅瓶">梅瓶</button>
+                <button class="hot-tag" data-tag="官窑">官窑</button>
+                <button class="hot-tag" data-tag="粉彩">粉彩</button>
+                <button class="hot-tag" data-tag="龙泉窑">龙泉窑</button>
+                <button class="hot-tag" data-tag="斗彩">斗彩</button>
+                <button class="hot-tag" data-tag="建盏">建盏</button>
+              </div>
+            </div>
+            <div class="models-content">
+              <div id="models-grid-container" class="models-grid-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 6.4 社区页面 (Community) -->
+      <div id="community-page" class="page-content">
+        <div class="community-layout">
+          <div class="community-container">
+            <div class="community-header">
+              <h2><i class="fas fa-users"></i> 社区交流</h2>
+              <div class="community-actions">
+                <div class="community-search"><i class="fas fa-search"></i><input type="text" id="topic-search-input" placeholder="搜索话题..."></div>
+                <button id="create-topic-btn" class="create-topic-btn"><i class="fas fa-plus-circle"></i> 创建我的话题</button>
+                <button id="my-topics-btn" class="my-topics-btn"><i class="fas fa-user"></i> 查看我的话题</button>
+              </div>
+            </div>
+            <div class="community-tabs">
+              <button class="community-tab active" data-tab="latest">最新发布</button>
+              <button class="community-tab" data-tab="hot">热门讨论</button>
+              <button class="community-tab" data-tab="following">我的关注</button>
+              <button class="community-tab" data-tab="recommend">推荐</button>
+            </div>
+            <div class="community-topics" id="community-topics-container"></div>
+            <div class="community-load-more"><button id="load-more-topics" class="load-more-btn">加载更多</button></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 6.5 学习页面 - 瓷器知识导图 -->
+      <div id="learn-page" class="page-content">
+        <div class="learn-full-layout">
+          <div class="learn-main-container">
+            <!-- 左侧竖版标题 -->
+            <div class="learn-intro-vertical">
+              <div class="intro-content">
+                <div class="intro-icon"><i class="fas fa-vase"></i><div class="intro-icon-glow"></div></div>
+                <h1 class="intro-title">陶瓷<br><span>知识导图</span></h1>
+                <div class="intro-description"><p>探索千年瓷器文明的深度与广度，从原料配比到烧制工艺，从历史演变到修复技术，构建完整的瓷器知识体系。</p></div>
+                <div class="intro-stats">
+                  <div class="stat-item"><span class="stat-value" id="total-nodes">68</span><span class="stat-label">知识点</span></div>
+                  <div class="stat-item"><span class="stat-value" id="total-depth">5</span><span class="stat-label">深度</span></div>
+                  <div class="stat-item"><span class="stat-value" id="total-categories">8</span><span class="stat-label">分类</span></div>
+                </div>
+                <div class="intro-update"><i class="fas fa-clock"></i><span>最近更新：青花瓷工艺详解</span></div>
+                <div class="intro-footer"><p>传承 · 复原 · 创新</p></div>
+              </div>
+            </div>
+            <!-- 中间知识导图画布 -->
+            <div class="learn-tree-canvas">
+              <div class="canvas-wrapper" id="knowledge-tree-wrapper">
+                <canvas id="knowledge-canvas"></canvas>
+                <div class="canvas-loading hidden" id="canvas-loading"><div class="spinner"></div><p>加载知识导图中...</p></div>
+              </div>
+            </div>
+            <!-- 右侧知识卡片 -->
+            <div class="knowledge-card-panel hidden" id="knowledge-card-panel">
+              <div class="card-panel-header"><h3 id="card-panel-title">青花瓷</h3><button class="close-card-panel" id="close-card-panel">&times;</button></div>
+              <div class="card-panel-content" id="card-panel-content"></div>
+              <div class="card-panel-footer">
+                <button class="card-btn primary" id="view-tutorial-btn"><i class="fas fa-play"></i> 查看教程</button>
+                <button class="card-btn secondary" id="start-learn-btn"><i class="fas fa-graduation-cap"></i> 开始学习</button>
+                <button class="card-btn icon" id="collect-btn" title="收藏"><i class="far fa-star"></i></button>
+              </div>
+            </div>
+            <!-- 可拖拽操作面板 (新增) -->
+            <div class="draggable-square-panel" id="control-panel">
+              <div class="panel-drag-handle"><i class="fas fa-grip-vertical"></i><span>操作面板</span><div class="panel-controls"><button class="panel-minimize" id="minimize-panel">−</button><button class="panel-close" id="close-panel">×</button></div></div>
+              <div class="panel-content" id="panel-content">
+                <div class="panel-section"><h4><i class="fas fa-eye"></i> 视图</h4><div class="button-grid-2col"><button class="panel-btn" id="reset-view" title="返回中心"><i class="fas fa-home"></i><span>复位</span></button><button class="panel-btn" id="expand-one-level" title="展开一层"><i class="fas fa-expand-arrows-alt"></i><span>展开</span></button><button class="panel-btn" id="collapse-all" title="全部折叠"><i class="fas fa-compress-arrows-alt"></i><span>折叠</span></button><button class="panel-btn" id="fit-to-screen" title="适应屏幕"><i class="fas fa-arrows-alt"></i><span>适应</span></button></div></div>
+                <div class="panel-section"><h4><i class="fas fa-search"></i> 缩放</h4><div class="zoom-controls"><button class="zoom-btn" id="zoom-in"><i class="fas fa-search-plus"></i></button><span class="zoom-level" id="zoom-level">100%</span><button class="zoom-btn" id="zoom-out"><i class="fas fa-search-minus"></i></button><button class="zoom-btn" id="zoom-reset"><i class="fas fa-undo-alt"></i></button></div></div>
+                <div class="panel-section"><h4><i class="fas fa-filter"></i> 筛选</h4><div class="filter-tags"><button class="filter-tag active" data-filter="all">全部</button><button class="filter-tag" data-filter="history">历史</button><button class="filter-tag" data-filter="technique">工艺</button><button class="filter-tag" data-filter="kilns">窑口</button><button class="filter-tag" data-filter="glazes">釉彩</button><button class="filter-tag" data-filter="shapes">器型</button><button class="filter-tag" data-filter="restoration">修复</button><button class="filter-tag" data-filter="culture">文化</button></div></div>
+                <div class="panel-section"><h4><i class="fas fa-edit"></i> 编辑</h4><button class="panel-action-btn" id="edit-mode"><i class="fas fa-pen"></i><span>编辑模式</span></button><button class="panel-action-btn" id="search-node"><i class="fas fa-search"></i><span>搜索节点</span></button><button class="panel-action-btn" id="export-tree"><i class="fas fa-download"></i><span>导出导图</span></button></div>
+                <div class="panel-section path-section"><h4><i class="fas fa-link"></i> 当前路径</h4><div class="path-display" id="path-display"><span class="path-root">瓷器</span><span class="path-sep">›</span><span class="path-current">请悬停节点</span></div></div>
+              </div>
+            </div>
+            <!-- 编辑面板 -->
+            <div id="knowledge-edit-panel" class="knowledge-edit-panel hidden">
+              <div class="edit-panel-header"><h5><i class="fas fa-edit"></i> 编辑知识点</h5><button class="close-edit-panel">&times;</button></div>
+              <div class="edit-panel-content">
+                <div class="edit-form-group"><label>节点名称</label><input type="text" id="edit-node-name" placeholder="请输入节点名称"></div>
+                <div class="edit-form-group"><label>节点类型</label><select id="edit-node-type"><option value="category">分类节点</option><option value="leaf">知识点节点</option></select></div>
+                <div class="edit-form-group"><label>知识内容</label><textarea id="edit-node-content" rows="4" placeholder="请输入知识内容..."></textarea></div>
+                <div class="edit-form-row"><div class="edit-form-group"><label>学习时长</label><input type="text" id="edit-node-duration" placeholder="如: 30分钟"></div><div class="edit-form-group"><label>难度等级</label><select id="edit-node-difficulty"><option value="初级">初级</option><option value="中级">中级</option><option value="高级">高级</option></select></div></div>
+                <div class="edit-form-group"><label>父节点</label><select id="edit-node-parent"></select></div>
+                <div class="edit-form-group"><label>节点关系说明</label><input type="text" id="edit-node-relation" placeholder="如: 属于...的子类"></div>
+              </div>
+              <div class="edit-panel-footer"><button class="edit-submit-btn" id="submit-knowledge-edit"><i class="fas fa-paper-plane"></i> 提交审核</button><button class="edit-cancel-btn" id="cancel-knowledge-edit">取消</button></div>
+              <div class="edit-panel-note"><i class="fas fa-info-circle"></i> 您的修改将提交后台审核，通过后才会显示</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6.6 用户管理页面 -->
+      <div id="user-management-page" class="page-content">
+        <div class="user-management-layout">
+          <!-- 左侧个人资料卡 -->
+          <div class="user-profile-sidebar">
+            <div class="user-profile-card">
+              <div class="user-avatar-large"><img id="profile-page-avatar" src="" alt="用户头像"><div class="avatar-edit-overlay"><i class="fas fa-camera"></i></div></div>
+              <h3 id="profile-page-username">用户名</h3>
+              <p id="profile-page-signature" class="user-signature">个性签名</p>
+              <div class="user-stats">
+                <div class="stat"><span class="stat-value" id="user-project-count">0</span><span class="stat-label">工程</span></div>
+                <div class="stat"><span class="stat-value" id="user-topic-count">0</span><span class="stat-label">话题</span></div>
+                <div class="stat"><span class="stat-value" id="user-model-count">0</span><span class="stat-label">模型</span></div>
+              </div>
+            </div>
+            <div class="user-navigation">
+              <button class="user-nav-btn active" data-section="my-projects"><i class="fas fa-folder"></i> 我的工程</button>
+              <button class="user-nav-btn" data-section="my-topics"><i class="fas fa-comments"></i> 我的话题</button>
+              <button class="user-nav-btn" data-section="my-models"><i class="fas fa-cube"></i> 我的模型</button>
+              <button class="user-nav-btn" data-section="account-settings"><i class="fas fa-cog"></i> 设置</button>
+              <button class="user-nav-btn" data-section="favorites"><i class="fas fa-heart"></i> 我的收藏</button>
+              <button class="user-nav-btn" data-section="followers"><i class="fas fa-user-friends"></i> 关注与粉丝</button>
+            </div>
+          </div>
+          <!-- 右侧内容区域 -->
+          <div class="user-content-area">
+            <!-- 我的工程 -->
+            <div id="my-projects-section" class="user-section active"><div class="section-header"><h3><i class="fas fa-folder"></i> 我的工程</h3><div class="section-actions"><button class="create-new-project-btn"><i class="fas fa-plus"></i> 新建工程</button></div></div><div id="my-projects-container" class="my-projects-container"></div></div>
+            <!-- 我的话题 -->
+            <div id="my-topics-section" class="user-section"><div class="section-header"><h3><i class="fas fa-comments"></i> 我的话题</h3><div class="section-tabs"><button class="topic-tab active" data-topic-type="published">我发布的</button><button class="topic-tab" data-topic-type="liked">我点赞的</button><button class="topic-tab" data-topic-type="collected">我收藏的</button></div></div><div id="my-topics-container" class="my-topics-container"></div></div>
+            <!-- 我的模型 -->
+            <div id="my-models-section" class="user-section"><div class="section-header"><h3><i class="fas fa-cube"></i> 我的模型</h3><div class="section-actions"><button class="share-model-btn"><i class="fas fa-share-alt"></i> 分享模型</button><button class="upload-model-btn"><i class="fas fa-upload"></i> 上传模型</button></div></div><div id="my-models-grid" class="my-models-grid"></div></div>
+            <!-- 账户设置 -->
+            <div id="account-settings-section" class="user-section"><div class="section-header"><h3><i class="fas fa-cog"></i> 账户设置</h3></div><div class="settings-form-container"><form id="account-settings-form" class="settings-form"><!-- 表单内容由JS动态渲染 --></form></div></div>
+            <!-- 我的收藏 -->
+            <div id="favorites-section" class="user-section"><div class="section-header"><h3><i class="fas fa-heart"></i> 我的收藏</h3></div><div id="favorites-container" class="favorites-container"></div></div>
+            <!-- 关注与粉丝 -->
+            <div id="followers-section" class="user-section"><div class="section-header"><h3><i class="fas fa-user-friends"></i> 关注与粉丝</h3><div class="section-tabs"><button class="follow-tab active" data-follow-type="following">关注</button><button class="follow-tab" data-follow-type="follower">粉丝</button></div></div><div id="follows-container" class="follows-container"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 键盘操作提示 -->
+    <div class="keyboard-hint-projects hidden" id="keyboard-hint">
+      <span><kbd>Ctrl</kbd> + 点击 多选</span>
+      <span><kbd>Shift</kbd> + 点击 范围选择</span>
+      <span><kbd>拖拽</kbd> 交换位置</span>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 7. 通用UI组件 (右键菜单/进度条/对话框/模态框) -->
+  <!-- ========================================================================= -->
+
+  <!-- 7.1 右键菜单 -->
+  <div id="contextMenu" class="context-menu hidden">
+    <button class="context-menu-item" data-action="play"><i class="fas fa-play"></i> 播放视频</button>
+    <button class="context-menu-item" data-action="modeling"><i class="fas fa-cube"></i> 视频建模</button>
+    <div class="context-menu-divider"></div>
+    <button class="context-menu-item" data-action="open"><i class="fas fa-folder-open"></i> 打开工程</button>
+    <button class="context-menu-item" data-action="close"><i class="fas fa-folder-closed"></i> 关闭工程</button>
+    <div class="context-menu-divider"></div>
+    <button class="context-menu-item" data-action="rename"><i class="fas fa-pen-to-square"></i> 重命名</button>
+    <button class="context-menu-item" data-action="download"><i class="fas fa-download"></i> 下载</button>
+    <div class="context-menu-divider"></div>
+    <button class="context-menu-item delete-item" data-action="delete"><i class="fas fa-trash"></i> 删除</button>
+  </div>
+
+  <!-- 7.2 进度条容器 -->
+  <div id="progress-container" class="progress-container"></div>
+
+  <!-- 7.3 重命名确认对话框 -->
+  <div id="rename-confirm-dialog" class="rename-confirm-dialog hidden">
+    <div class="dialog-content">
+      <h3><i class="fas fa-exclamation-triangle"></i> 重命名确认</h3>
+      <p id="rename-confirm-message">已存在相同名称的文件，是否继续命名？</p>
+      <div class="dialog-buttons">
+        <button id="rename-confirm-yes" class="dialog-button confirm-button">是</button>
+        <button id="rename-confirm-no" class="dialog-button cancel-button">否</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.4 创建话题模态框 -->
+  <div id="create-topic-modal" class="create-topic-modal hidden">
+    <div class="topic-modal-container">
+      <div class="topic-modal-header"><h3><i class="fas fa-plus-circle"></i> 创建新话题</h3><button class="close-topic-modal">&times;</button></div>
+      <div class="topic-modal-content">
+        <div class="form-group"><label for="topic-title">话题标题</label><input type="text" id="topic-title" placeholder="请输入话题标题" maxlength="100"></div>
+        <div class="form-group"><label for="topic-category">话题分类</label><select id="topic-category"><option value="discussion">讨论交流</option><option value="question">问题求助</option><option value="share">经验分享</option><option value="showcase">作品展示</option><option value="resource">资源分享</option></select></div>
+        <div class="form-group"><label for="topic-content">话题内容</label><textarea id="topic-content" rows="8" placeholder="请输入话题内容..."></textarea></div>
+        <div class="form-group"><label>关联工程（可选）</label><select id="topic-project" class="topic-project-select"><option value="">不关联工程</option></select></div>
+        <div class="form-group"><label>标签（最多3个）</label><div class="topic-tags-input"><input type="text" id="topic-tags" placeholder="输入标签后按Enter"></div><div id="selected-tags" class="selected-tags"></div></div>
+      </div>
+      <div class="topic-modal-footer"><button class="publish-topic-btn"><i class="fas fa-paper-plane"></i> 发布话题</button><button class="save-draft-btn"><i class="fas fa-save"></i> 保存草稿</button><button class="cancel-topic-btn">取消</button></div>
+    </div>
+  </div>
+
+  <!-- 7.5 工程分享模态框 -->
+  <div id="share-project-modal" class="share-project-modal hidden">
+    <div class="share-modal-container">
+      <div class="share-modal-header"><h3><i class="fas fa-share-alt"></i> 分享工程到模型库</h3><button class="close-share-modal">&times;</button></div>
+      <div class="share-modal-content">
+        <div class="share-project-preview"><div id="share-project-info"></div></div>
+        <div class="form-group"><label for="share-model-name">模型名称</label><input type="text" id="share-model-name" placeholder="请输入模型名称"></div>
+        <div class="form-group"><label for="share-model-category">模型分类</label><select id="share-model-category"><option value="ceramic">陶瓷文物</option><option value="bronze">青铜器</option><option value="jade">玉器</option><option value="furniture">家具</option><option value="character">角色</option><option value="other">其他</option></select></div>
+        <div class="form-group"><label for="share-model-description">模型描述</label><textarea id="share-model-description" rows="4" placeholder="请描述您的模型..."></textarea></div>
+        <div class="form-group"><label><input type="checkbox" id="share-allow-download" checked> 允许其他人下载</label></div>
+      </div>
+      <div class="share-modal-footer"><button class="confirm-share-btn"><i class="fas fa-share"></i> 分享到模型库</button><button class="cancel-share-btn">取消</button></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 8. 脚本引入 -->
+  <!-- ========================================================================= -->
+  <!-- fullPage.js 开屏多屏滚动（需在 script.js 之前） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.js"></script>
+  <!-- Three.js 和相关库 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+  <!-- 主脚本文件 -->
+  <script src="script.js"></script>
+</body>
+</html>
